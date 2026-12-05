@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradeguardseeker"
+version = "1.0.0"
+description = "Pre-clone safety gate for crypto/trading bot repos: flags wallet-drainer patterns before you run anything"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CyberBoy50" }]
+keywords = ["security", "crypto", "trading-bot", "wallet-drainer", "static-analysis", "scanner"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.scripts]
+tradeguardseeker = "tradeguardseeker.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/CyberBoy50/TradeGuardSeeker"
+Repository = "https://github.com/CyberBoy50/TradeGuardSeeker"
+
+[tool.setuptools.packages.find]
+include = ["tradeguardseeker*"]

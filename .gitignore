@@ -1,0 +1,30 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.tox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build / packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local scan reports
+*.tradeguard-report.json
+tradeguard-report.txt
+
+# NOTE: examples/drainer_bot/helper.exe is intentionally NOT ignored.
+# It is a small inert binary placeholder kept as a detection fixture so
+# the example scan exercises TG-015 (committed binary blobs). It is
+# never executed by the tool, the tests, or the examples.
+
+# generated inert fixture binary (examples/make_fixture_binary.py)
+examples/drainer_bot/helper.exe
