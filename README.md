@@ -21,6 +21,61 @@ The discrimination that matters: a bot that reads an exchange API key from the e
 
 TradeGuardSeeker is an independent upgrade inspired by the public concept of **lovgolf/trading-repo-safety-scanner** (MIT License) — a crypto trading-repo key-stealer gate. TradeGuardSeeker keeps the "scan before you run" idea, rewrites it from scratch in dependency-free Python, and adds numbered rules with severities, drainer-combination verdicts, encoded-blob rescanning, dependency typosquat checks and CI exit codes. **No upstream code is copied** — every rule, parser and report line here is original.
 
+## Quick start (step by step)
+
+You need: Python 3.10 or newer. Nothing else — no `pip install`, no API key, fully offline. TradeGuardSeeker only **reads** files; it never runs code from the repo you scan.
+
+**Step 1 — Download the tool**
+
+```bash
+git clone https://github.com/CyberBoy50/TradeGuardSeeker.git
+cd TradeGuardSeeker
+```
+
+**Step 2 — Check it runs**
+
+```bash
+python3 -m tradeguardseeker --version
+```
+
+You should see:
+
+```
+TradeGuardSeeker 1.0.0
+```
+
+**Step 3 — Run the included examples**
+
+```bash
+python3 -m tradeguardseeker scan examples/clean_bot
+```
+
+You should see:
+
+```
+TradeGuardSeeker v1.0.0 — trading-repo safety report
+Repo: examples/clean_bot
+Files scanned: 3 (0 skipped: 0 binary, 0 other)
+Verdict: SAFE-TO-READ  (score 0)
+  No drainer patterns found. Still read the code before running it.
+```
+
+Then scan the dangerous example (inert detection samples — safe to scan, never run them):
+
+```bash
+python3 -m tradeguardseeker scan examples/drainer_bot
+```
+
+You should see `Verdict: DANGEROUS` with a high score and many findings.
+
+**Step 4 — Scan a repo before you run anything from it**
+
+```bash
+python3 -m tradeguardseeker scan ./the-repo-you-downloaded
+```
+
+Full command list: see [Usage](#usage) below. All 19 rules: `python3 -m tradeguardseeker rules`.
+
 ## Install
 
 TradeGuardSeeker needs only Python 3.10 or newer:
